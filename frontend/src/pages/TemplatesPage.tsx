@@ -4,7 +4,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { toast } from 'sonner';
@@ -271,7 +271,7 @@ const TemplatesPage: React.FC = () => {
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="text-center text-2xl font-bold">Welcome Back!</DialogTitle>
-            <p className="text-center text-gray-600">Login to your account</p>
+            <DialogDescription className="text-center text-gray-600">Login to your account</DialogDescription>
           </DialogHeader>
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
@@ -358,7 +358,7 @@ const TemplatesPage: React.FC = () => {
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="text-center text-2xl font-bold">Register</DialogTitle>
-            <p className="text-center text-gray-600">Create a new account</p>
+            <DialogDescription className="text-center text-gray-600">Create a new account</DialogDescription>
           </DialogHeader>
           <form onSubmit={handleRegister} className="space-y-4">
             <div>
@@ -453,7 +453,7 @@ const TemplatesPage: React.FC = () => {
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="text-center text-2xl font-bold">Forgot Password</DialogTitle>
-            <p className="text-center text-gray-600">Enter your email to receive a reset code</p>
+            <DialogDescription className="text-center text-gray-600">Enter your email to receive a reset code</DialogDescription>
           </DialogHeader>
           <form onSubmit={handleForgotPassword} className="space-y-4">
             <div>
