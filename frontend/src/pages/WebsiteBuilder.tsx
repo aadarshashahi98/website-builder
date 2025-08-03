@@ -9,7 +9,16 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs'
 import { Label } from '../components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
 import { toast } from 'sonner';
-import { DndContext, DragEndEvent, DragStartEvent, useDraggable, useDroppable } from '@dnd-kit/core';
+import { 
+  DndContext, 
+  DragEndEvent, 
+  DragStartEvent, 
+  useDraggable, 
+  useDroppable,
+  PointerSensor,
+  useSensor,
+  useSensors
+} from '@dnd-kit/core';
 import {
   Save,
   Eye,
@@ -70,6 +79,14 @@ const WebsiteBuilder = () => {
   const [isSaving, setIsSaving] = useState(false);
   const [activePanel, setActivePanel] = useState<'blocks' | 'customize' | 'theme'>('blocks');
   const [draggedBlockType, setDraggedBlockType] = useState<Block['type'] | null>(null);
+
+  const sensors = useSensors(
+    useSensor(PointerSensor, {
+      activationConstraint: {
+        distance: 8,
+      },
+    })
+  );
 
   useEffect(() => {
     loadWebsite();
@@ -308,22 +325,28 @@ const WebsiteBuilder = () => {
   };
 
   const handleDragEnd = (event: DragEndEvent) => {
-    const { over } = event;
+    const { over, active } = event;
     
-    console.log('Drag end event:', { over: over?.id, draggedBlockType });
+    console.log('Drag end event:', { 
+      over: over?.id, 
+      active: active?.id,
+      draggedBlockType,
+      activatorEvent: event.activatorEvent 
+    });
     
     if (over && over.id === 'canvas-droppable' && draggedBlockType) {
-      const canvasRect = document.getElementById('canvas-area')?.getBoundingClientRect();
+      console.log('Valid drop detected, adding block:', draggedBlockType);
       
-      if (canvasRect) {
-        const clientX = (event.activatorEvent as MouseEvent)?.clientX || 0;
-        const clientY = (event.activatorEvent as MouseEvent)?.clientY || 0;
-        const x = Math.max(0, clientX - canvasRect.left - 50);
-        const y = Math.max(0, clientY - canvasRect.top - 25);
-        
-        console.log('Adding block at position:', { x, y, type: draggedBlockType });
-        addBlockAtPosition(draggedBlockType, { x, y });
-      }
+      const position = { x: 50, y: 50 };
+      
+      console.log('Adding block at position:', { x: position.x, y: position.y, type: draggedBlockType });
+      addBlockAtPosition(draggedBlockType, position);
+    } else {
+      console.log('Drop not valid:', { 
+        hasOver: !!over, 
+        overId: over?.id, 
+        hasDraggedBlockType: !!draggedBlockType 
+      });
     }
     
     setDraggedBlockType(null);
@@ -390,15 +413,25 @@ const WebsiteBuilder = () => {
 
   const DroppableCanvas = ({ children }: { children: React.ReactNode }) => {
     const { setNodeRef, isOver } = useDroppable({
-      id: 'canvas-droppable'
+      id: 'canvas-droppable',
+      data: {
+        accepts: ['text', 'heading', 'paragraph', 'image', 'button', 'container', 'list', 'divider', 'spacer', 'video', 'form', 'gallery', 'testimonial', 'pricing', 'feature']
+      }
     });
+
+    React.useEffect(() => {
+      console.log('DroppableCanvas mounted, isOver:', isOver);
+    }, [isOver]);
 
     return (
       <div 
         ref={setNodeRef} 
-        className={`relative w-full h-full transition-colors ${
-          isOver ? 'bg-blue-50 border-2 border-dashed border-blue-400' : ''
+        className={`relative w-full h-full min-h-[400px] transition-colors ${
+          isOver ? 'bg-blue-50 border-2 border-dashed border-blue-400' : 'border-2 border-transparent'
         }`}
+        style={{ minHeight: '400px' }}
+        data-droppable="true"
+        id="canvas-area"
       >
         {children}
       </div>
@@ -827,7 +860,12 @@ const WebsiteBuilder = () => {
         </div>
       </header>
 
-      <DndContext onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
+      <DndContext 
+        sensors={sensors}
+        onDragStart={handleDragStart} 
+        onDragEnd={handleDragEnd}
+        data-dnd-context="true"
+      >
         <div className="flex h-[calc(100vh-73px)]">
           {/* Three-Panel Interface */}
           <div className="w-80 bg-white border-r border-gray-200 overflow-y-auto">
