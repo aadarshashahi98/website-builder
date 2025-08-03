@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { useAuth } from '../contexts/AuthContext';
 import { websiteAPI } from '../services/api';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
@@ -63,7 +62,6 @@ interface Website {
 const WebsiteBuilder = () => {
   const { websiteId } = useParams<{ websiteId: string }>();
   const navigate = useNavigate();
-  const { user } = useAuth();
   const [website, setWebsite] = useState<Website | null>(null);
   const [currentPage, setCurrentPage] = useState(0);
   const [selectedBlock, setSelectedBlock] = useState<string | null>(null);
@@ -108,21 +106,6 @@ const WebsiteBuilder = () => {
     }
   };
 
-  const addBlock = (type: Block['type']) => {
-    if (!website) return;
-
-    const newBlock: Block = {
-      id: `block-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
-      type,
-      content: getDefaultContent(type),
-      styles: getDefaultStyles(type),
-      position: { x: 50, y: 50 }
-    };
-
-    const updatedWebsite = { ...website };
-    updatedWebsite.pages[currentPage].content.blocks.push(newBlock);
-    setWebsite(updatedWebsite);
-  };
 
   const getDefaultContent = (type: Block['type']) => {
     switch (type) {
@@ -464,6 +447,7 @@ const WebsiteBuilder = () => {
         return (
           <div
             key={block.id}
+            data-block-id={block.id}
             className={baseClasses}
             style={block.styles}
             onClick={(e) => {
@@ -488,6 +472,7 @@ const WebsiteBuilder = () => {
         return (
           <div
             key={block.id}
+            data-block-id={block.id}
             className={baseClasses}
             style={block.styles}
             onClick={(e) => {
@@ -511,6 +496,7 @@ const WebsiteBuilder = () => {
         return (
           <div
             key={block.id}
+            data-block-id={block.id}
             className={baseClasses}
             style={block.styles}
             onClick={(e) => {
@@ -536,7 +522,10 @@ const WebsiteBuilder = () => {
             key={block.id}
             className={baseClasses}
             style={block.styles}
-            onClick={() => setSelectedBlock(block.id)}
+            onClick={(e) => {
+              e.stopPropagation();
+              setSelectedBlock(block.id);
+            }}
           >
             <img
               src={block.content.src}
@@ -571,8 +560,12 @@ const WebsiteBuilder = () => {
         return (
           <div
             key={block.id}
+            data-block-id={block.id}
             className={baseClasses}
-            onClick={() => setSelectedBlock(block.id)}
+            onClick={(e) => {
+              e.stopPropagation();
+              setSelectedBlock(block.id);
+            }}
           >
             <button
               style={block.styles}
@@ -608,7 +601,10 @@ const WebsiteBuilder = () => {
             key={block.id}
             className={baseClasses}
             style={block.styles}
-            onClick={() => setSelectedBlock(block.id)}
+            onClick={(e) => {
+              e.stopPropagation();
+              setSelectedBlock(block.id);
+            }}
           >
             <ListTag>
               {block.content.items.map((item: string, index: number) => (
@@ -625,7 +621,10 @@ const WebsiteBuilder = () => {
             key={block.id}
             className={baseClasses}
             style={block.styles}
-            onClick={() => setSelectedBlock(block.id)}
+            onClick={(e) => {
+              e.stopPropagation();
+              setSelectedBlock(block.id);
+            }}
           >
             <hr style={{ ...block.styles, position: 'static' }} />
             {isSelected && renderDeleteButton()}
@@ -638,7 +637,10 @@ const WebsiteBuilder = () => {
             key={block.id}
             className={baseClasses}
             style={block.styles}
-            onClick={() => setSelectedBlock(block.id)}
+            onClick={(e) => {
+              e.stopPropagation();
+              setSelectedBlock(block.id);
+            }}
           >
             <div className="w-full h-full bg-gray-100 border-2 border-dashed border-gray-300 flex items-center justify-center">
               <span className="text-gray-500 text-sm">Spacer</span>
@@ -653,7 +655,10 @@ const WebsiteBuilder = () => {
             key={block.id}
             className={baseClasses}
             style={block.styles}
-            onClick={() => setSelectedBlock(block.id)}
+            onClick={(e) => {
+              e.stopPropagation();
+              setSelectedBlock(block.id);
+            }}
           >
             <iframe
               src={block.content.src}
@@ -672,7 +677,10 @@ const WebsiteBuilder = () => {
             key={block.id}
             className={baseClasses}
             style={block.styles}
-            onClick={() => setSelectedBlock(block.id)}
+            onClick={(e) => {
+              e.stopPropagation();
+              setSelectedBlock(block.id);
+            }}
           >
             <div className="p-4">
               <p className="italic mb-2">"{block.content.text}"</p>
@@ -691,7 +699,10 @@ const WebsiteBuilder = () => {
             key={block.id}
             className={baseClasses}
             style={block.styles}
-            onClick={() => setSelectedBlock(block.id)}
+            onClick={(e) => {
+              e.stopPropagation();
+              setSelectedBlock(block.id);
+            }}
           >
             <div className="p-4">
               <h3 className="text-lg font-bold mb-2">{block.content.title}</h3>
@@ -712,7 +723,10 @@ const WebsiteBuilder = () => {
             key={block.id}
             className={baseClasses}
             style={block.styles}
-            onClick={() => setSelectedBlock(block.id)}
+            onClick={(e) => {
+              e.stopPropagation();
+              setSelectedBlock(block.id);
+            }}
           >
             <div className="p-4">
               <Star className="w-8 h-8 mx-auto mb-2 text-yellow-500" />
@@ -729,7 +743,10 @@ const WebsiteBuilder = () => {
             key={block.id}
             className={baseClasses}
             style={block.styles}
-            onClick={() => setSelectedBlock(block.id)}
+            onClick={(e) => {
+              e.stopPropagation();
+              setSelectedBlock(block.id);
+            }}
           >
             <div className="p-4 border-2 border-dashed border-gray-300">
               Container Block
@@ -852,7 +869,7 @@ const WebsiteBuilder = () => {
               </TabsContent>
               
               <TabsContent value="customize" className="p-4 space-y-4">
-                {selectedBlock ? (
+                {selectedBlock && getSelectedBlock() ? (
                   <CustomizePanel 
                     block={getSelectedBlock()!} 
                     onUpdateStyles={updateBlockStyles}
@@ -866,7 +883,7 @@ const WebsiteBuilder = () => {
               </TabsContent>
               
               <TabsContent value="theme" className="p-4 space-y-4">
-                <ThemePanel website={website} onUpdateTheme={setWebsite} />
+                <ThemePanel />
               </TabsContent>
             </Tabs>
           </div>
@@ -1060,7 +1077,7 @@ const CustomizePanel = ({ block, onUpdateStyles }: { block: Block; onUpdateStyle
   );
 };
 
-const ThemePanel = ({ website, onUpdateTheme }: { website: Website; onUpdateTheme: (website: Website) => void }) => {
+const ThemePanel = () => {
   return (
     <div className="space-y-6">
       <h3 className="text-lg font-semibold">Theme</h3>
