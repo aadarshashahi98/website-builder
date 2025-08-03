@@ -15,17 +15,60 @@ const templates = {
             blocks: [
               {
                 id: 'hero-1',
-                type: 'text',
-                content: { text: 'Creative Designer & Artist', tag: 'h1' },
-                styles: { fontSize: '48px', fontWeight: 'bold', textAlign: 'center', marginTop: '100px' },
-                position: { x: 50, y: 100 }
+                type: 'hero',
+                content: { 
+                  title: 'Creative Designer & Artist',
+                  subtitle: 'Bringing ideas to life through innovative design',
+                  backgroundImage: 'https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=1200&h=600&fit=crop',
+                  ctaText: 'View My Work',
+                  ctaLink: '/portfolio'
+                },
+                styles: { 
+                  height: '100vh',
+                  background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                  color: 'white',
+                  textAlign: 'center',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center'
+                },
+                position: { x: 0, y: 0 }
               },
               {
-                id: 'subtitle-1',
-                type: 'text',
-                content: { text: 'Bringing ideas to life through innovative design', tag: 'p' },
-                styles: { fontSize: '20px', textAlign: 'center', color: '#666' },
-                position: { x: 50, y: 200 }
+                id: 'about-section',
+                type: 'content',
+                content: {
+                  title: 'About Me',
+                  text: 'I am a passionate creative designer with over 5 years of experience in visual design, branding, and digital art. My work focuses on creating meaningful connections between brands and their audiences through thoughtful design solutions.',
+                  image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop'
+                },
+                styles: {
+                  padding: '80px 20px',
+                  backgroundColor: '#f8f9fa',
+                  display: 'grid',
+                  gridTemplateColumns: '1fr 1fr',
+                  gap: '40px',
+                  alignItems: 'center'
+                },
+                position: { x: 0, y: 600 }
+              },
+              {
+                id: 'portfolio-grid',
+                type: 'gallery',
+                content: {
+                  title: 'Featured Work',
+                  items: [
+                    { image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&h=300&fit=crop', title: 'Brand Identity Design', category: 'Branding' },
+                    { image: 'https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=400&h=300&fit=crop', title: 'Web Design Project', category: 'Web Design' },
+                    { image: 'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=400&h=300&fit=crop', title: 'Print Design', category: 'Print' },
+                    { image: 'https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=400&h=300&fit=crop', title: 'Digital Art', category: 'Digital' }
+                  ]
+                },
+                styles: {
+                  padding: '80px 20px',
+                  backgroundColor: 'white'
+                },
+                position: { x: 0, y: 1200 }
               }
             ]
           }
@@ -34,19 +77,49 @@ const templates = {
           name: 'Portfolio',
           slug: 'portfolio',
           isHomePage: false,
-          content: { blocks: [] }
+          content: {
+            blocks: [
+              {
+                id: 'portfolio-header',
+                type: 'text',
+                content: { text: 'My Portfolio', tag: 'h1' },
+                styles: { fontSize: '48px', fontWeight: 'bold', textAlign: 'center', padding: '60px 20px' },
+                position: { x: 50, y: 100 }
+              }
+            ]
+          }
         },
         {
           name: 'About',
           slug: 'about',
           isHomePage: false,
-          content: { blocks: [] }
+          content: {
+            blocks: [
+              {
+                id: 'about-header',
+                type: 'text',
+                content: { text: 'About Me', tag: 'h1' },
+                styles: { fontSize: '48px', fontWeight: 'bold', textAlign: 'center', padding: '60px 20px' },
+                position: { x: 50, y: 100 }
+              }
+            ]
+          }
         },
         {
           name: 'Contact',
           slug: 'contact',
           isHomePage: false,
-          content: { blocks: [] }
+          content: {
+            blocks: [
+              {
+                id: 'contact-header',
+                type: 'text',
+                content: { text: 'Get In Touch', tag: 'h1' },
+                styles: { fontSize: '48px', fontWeight: 'bold', textAlign: 'center', padding: '60px 20px' },
+                position: { x: 50, y: 100 }
+              }
+            ]
+          }
         }
       ]
     },
@@ -64,18 +137,43 @@ const templates = {
           content: {
             blocks: [
               {
-                id: 'hero-1',
-                type: 'text',
-                content: { text: 'John Smith', tag: 'h1' },
-                styles: { fontSize: '36px', fontWeight: 'normal', textAlign: 'left', marginTop: '150px' },
-                position: { x: 100, y: 150 }
+                id: 'hero-minimal',
+                type: 'hero',
+                content: { 
+                  title: 'John Smith',
+                  subtitle: 'Product Designer',
+                  description: 'Creating meaningful digital experiences through thoughtful design and user-centered solutions.',
+                  ctaText: 'View Work',
+                  ctaLink: '/work'
+                },
+                styles: { 
+                  height: '100vh',
+                  backgroundColor: '#ffffff',
+                  color: '#333333',
+                  padding: '0 100px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'center',
+                  alignItems: 'flex-start'
+                },
+                position: { x: 0, y: 0 }
               },
               {
-                id: 'subtitle-1',
-                type: 'text',
-                content: { text: 'Product Designer', tag: 'p' },
-                styles: { fontSize: '18px', textAlign: 'left', color: '#888' },
-                position: { x: 100, y: 220 }
+                id: 'services-section',
+                type: 'services',
+                content: {
+                  title: 'What I Do',
+                  services: [
+                    { icon: '🎨', title: 'UI/UX Design', description: 'Creating intuitive and beautiful user interfaces' },
+                    { icon: '📱', title: 'Mobile Design', description: 'Designing responsive mobile experiences' },
+                    { icon: '🚀', title: 'Product Strategy', description: 'Strategic thinking for digital products' }
+                  ]
+                },
+                styles: {
+                  padding: '100px 50px',
+                  backgroundColor: '#f8f9fa'
+                },
+                position: { x: 0, y: 600 }
               }
             ]
           }
@@ -84,13 +182,33 @@ const templates = {
           name: 'Work',
           slug: 'work',
           isHomePage: false,
-          content: { blocks: [] }
+          content: {
+            blocks: [
+              {
+                id: 'work-header',
+                type: 'text',
+                content: { text: 'Selected Work', tag: 'h1' },
+                styles: { fontSize: '42px', fontWeight: '300', textAlign: 'center', padding: '80px 20px' },
+                position: { x: 50, y: 100 }
+              }
+            ]
+          }
         },
         {
           name: 'About',
           slug: 'about',
           isHomePage: false,
-          content: { blocks: [] }
+          content: {
+            blocks: [
+              {
+                id: 'about-header',
+                type: 'text',
+                content: { text: 'About', tag: 'h1' },
+                styles: { fontSize: '42px', fontWeight: '300', textAlign: 'center', padding: '80px 20px' },
+                position: { x: 50, y: 100 }
+              }
+            ]
+          }
         }
       ]
     },
@@ -108,11 +226,55 @@ const templates = {
           content: {
             blocks: [
               {
-                id: 'hero-1',
-                type: 'text',
-                content: { text: 'PORTFOLIO', tag: 'h1' },
-                styles: { fontSize: '72px', fontWeight: 'bold', textAlign: 'center', letterSpacing: '8px' },
-                position: { x: 50, y: 200 }
+                id: 'hero-modern',
+                type: 'hero',
+                content: { 
+                  title: 'PORTFOLIO',
+                  subtitle: 'Creative Director & Visual Artist',
+                  backgroundVideo: 'https://player.vimeo.com/external/434045526.sd.mp4?s=c27eecc69a27dbc4ff2b87d38afc35f1a9e7c02d',
+                  ctaText: 'Explore Work',
+                  ctaLink: '/projects'
+                },
+                styles: { 
+                  height: '100vh',
+                  background: 'linear-gradient(45deg, #f59e0b, #ef4444)',
+                  color: 'white',
+                  textAlign: 'center',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontSize: '72px',
+                  fontWeight: 'bold',
+                  letterSpacing: '8px'
+                },
+                position: { x: 0, y: 0 }
+              },
+              {
+                id: 'featured-projects',
+                type: 'projects',
+                content: {
+                  title: 'Featured Projects',
+                  projects: [
+                    { 
+                      image: 'https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=600&h=400&fit=crop',
+                      title: 'Brand Revolution',
+                      category: 'Branding',
+                      year: '2024'
+                    },
+                    { 
+                      image: 'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=600&h=400&fit=crop',
+                      title: 'Digital Experience',
+                      category: 'Web Design',
+                      year: '2024'
+                    }
+                  ]
+                },
+                styles: {
+                  padding: '120px 60px',
+                  backgroundColor: '#000000',
+                  color: 'white'
+                },
+                position: { x: 0, y: 600 }
               }
             ]
           }
@@ -121,13 +283,33 @@ const templates = {
           name: 'Projects',
           slug: 'projects',
           isHomePage: false,
-          content: { blocks: [] }
+          content: {
+            blocks: [
+              {
+                id: 'projects-header',
+                type: 'text',
+                content: { text: 'ALL PROJECTS', tag: 'h1' },
+                styles: { fontSize: '64px', fontWeight: 'bold', textAlign: 'center', padding: '100px 20px', letterSpacing: '4px' },
+                position: { x: 50, y: 100 }
+              }
+            ]
+          }
         },
         {
           name: 'Contact',
           slug: 'contact',
           isHomePage: false,
-          content: { blocks: [] }
+          content: {
+            blocks: [
+              {
+                id: 'contact-header',
+                type: 'text',
+                content: { text: 'LET\'S WORK TOGETHER', tag: 'h1' },
+                styles: { fontSize: '48px', fontWeight: 'bold', textAlign: 'center', padding: '100px 20px', letterSpacing: '2px' },
+                position: { x: 50, y: 100 }
+              }
+            ]
+          }
         }
       ]
     }
@@ -273,11 +455,77 @@ const templates = {
           content: {
             blocks: [
               {
-                id: 'hero-1',
-                type: 'text',
-                content: { text: 'Discover Amazing Destinations', tag: 'h1' },
-                styles: { fontSize: '46px', fontWeight: 'bold', textAlign: 'center' },
-                position: { x: 50, y: 130 }
+                id: 'hero-travel',
+                type: 'hero',
+                content: { 
+                  title: 'Discover Amazing Destinations',
+                  subtitle: 'Create unforgettable memories with our expertly crafted travel experiences',
+                  backgroundImage: 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200&h=600&fit=crop',
+                  ctaText: 'Explore Destinations',
+                  ctaLink: '/destinations',
+                  searchBar: true
+                },
+                styles: { 
+                  height: '100vh',
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center',
+                  color: 'white',
+                  textAlign: 'center',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  position: 'relative'
+                },
+                position: { x: 0, y: 0 }
+              },
+              {
+                id: 'destinations-grid',
+                type: 'destinations',
+                content: {
+                  title: 'Popular Destinations',
+                  destinations: [
+                    { 
+                      image: 'https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?w=400&h=300&fit=crop',
+                      name: 'Bali, Indonesia',
+                      price: 'From $899',
+                      duration: '7 days'
+                    },
+                    { 
+                      image: 'https://images.unsplash.com/photo-1502602898536-47ad22581b52?w=400&h=300&fit=crop',
+                      name: 'Paris, France',
+                      price: 'From $1299',
+                      duration: '5 days'
+                    },
+                    { 
+                      image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop',
+                      name: 'Santorini, Greece',
+                      price: 'From $1599',
+                      duration: '6 days'
+                    }
+                  ]
+                },
+                styles: {
+                  padding: '100px 50px',
+                  backgroundColor: '#f8f9fa'
+                },
+                position: { x: 0, y: 600 }
+              },
+              {
+                id: 'services-section',
+                type: 'services',
+                content: {
+                  title: 'Why Choose Us',
+                  services: [
+                    { icon: '✈️', title: 'Expert Planning', description: 'Our travel experts craft personalized itineraries' },
+                    { icon: '🏨', title: 'Best Hotels', description: 'Handpicked accommodations for comfort' },
+                    { icon: '🎯', title: '24/7 Support', description: 'Round-the-clock assistance during your trip' }
+                  ]
+                },
+                styles: {
+                  padding: '100px 50px',
+                  backgroundColor: 'white'
+                },
+                position: { x: 0, y: 1200 }
               }
             ]
           }
@@ -286,19 +534,49 @@ const templates = {
           name: 'Destinations',
           slug: 'destinations',
           isHomePage: false,
-          content: { blocks: [] }
+          content: {
+            blocks: [
+              {
+                id: 'destinations-header',
+                type: 'text',
+                content: { text: 'Our Destinations', tag: 'h1' },
+                styles: { fontSize: '48px', fontWeight: 'bold', textAlign: 'center', padding: '80px 20px' },
+                position: { x: 50, y: 100 }
+              }
+            ]
+          }
         },
         {
           name: 'Packages',
           slug: 'packages',
           isHomePage: false,
-          content: { blocks: [] }
+          content: {
+            blocks: [
+              {
+                id: 'packages-header',
+                type: 'text',
+                content: { text: 'Travel Packages', tag: 'h1' },
+                styles: { fontSize: '48px', fontWeight: 'bold', textAlign: 'center', padding: '80px 20px' },
+                position: { x: 50, y: 100 }
+              }
+            ]
+          }
         },
         {
           name: 'Contact',
           slug: 'contact',
           isHomePage: false,
-          content: { blocks: [] }
+          content: {
+            blocks: [
+              {
+                id: 'contact-header',
+                type: 'text',
+                content: { text: 'Plan Your Journey', tag: 'h1' },
+                styles: { fontSize: '48px', fontWeight: 'bold', textAlign: 'center', padding: '80px 20px' },
+                position: { x: 50, y: 100 }
+              }
+            ]
+          }
         }
       ]
     },

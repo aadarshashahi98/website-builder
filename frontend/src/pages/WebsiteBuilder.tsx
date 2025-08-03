@@ -73,12 +73,12 @@ const WebsiteBuilder = () => {
   const navigate = useNavigate();
   const [website, setWebsite] = useState<Website | null>(null);
   const [currentPage, setCurrentPage] = useState(0);
-  const [selectedBlock, setSelectedBlock] = useState<string | null>(null);
+  const [selectedSection, setSelectedSection] = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<'desktop' | 'mobile'>('desktop');
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [activePanel, setActivePanel] = useState<'blocks' | 'customize' | 'theme'>('blocks');
-  const [draggedBlockType, setDraggedBlockType] = useState<Block['type'] | null>(null);
+  const [isBlockModalOpen, setIsBlockModalOpen] = useState(false);
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
